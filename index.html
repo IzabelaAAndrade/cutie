@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uma Pergunta Importante...</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- Configurações Globais e Paleta de Cores --- */
+        :root {
+            --bg-dark-blue: #0A3A5A;
+            --bg-medium-blue: #005B8A;
+            --accent-cyan: #00B7C2;
+            --light-teal: #89D9D9;
+            --text-light: #F0F8FF; /* AliceBlue */
+            --paper-bg: #fdfaf4;
+            --paper-text: #1f2937;
+            --font-script: 'Quicksand', sans-serif;
+            --font-sans: 'Quicksand', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: linear-gradient(135deg, var(--bg-dark-blue), var(--bg-medium-blue));
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow: hidden; /* Evita barras de rolagem quando o botão foge */
+        }
+
+        /* --- Contêiner Principal --- */
+        .container {
+            width: 100%;
+            max-width: 700px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            padding: 40px 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            transition: all 0.5s ease-in-out;
+        }
+
+        /* --- Elementos de Conteúdo --- */
+        #question-container h1 {
+            font-family: var(--font-script);
+            font-size: 3.5rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            line-height: 1.4;
+        }
+
+        #buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px; /* Garante espaço para o botão se mover */
+            position: relative;
+        }
+
+        .btn {
+            font-family: var(--font-sans);
+            border: none;
+            border-radius: 12px;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #yes-btn {
+            background-color: var(--accent-cyan);
+            color: var(--text-light);
+        }
+
+        #yes-btn:hover {
+            background-color: var(--light-teal);
+            color: var(--bg-dark-blue);
+            transform: scale(1.05);
+        }
+
+        #no-btn {
+            background-color: #E0E1DD;
+            color: var(--bg-dark-blue);
+            position: absolute; /* Essencial para o botão fugir */
+        }
+        
+        /* --- Mensagens e Carta --- */
+        #message-container {
+            font-size: 1.5rem;
+            color: var(--light-teal);
+            min-height: 150px; /* Espaço para as mensagens */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #message-container p {
+            animation: fadeIn 1s;
+        }
+
+        #letter-container {
+            background-color: var(--paper-bg);
+            color: var(--paper-text);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: left;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border: 10px solid var(--light-teal);
+            margin-top: 30px;
+            display: none; /* Começa escondido */
+            animation: revealLetter 1s ease-out forwards;
+        }
+
+        @keyframes revealLetter {
+            from { transform: translateY(50px) scale(0.9); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        #letter-text {
+            font-family: var(--font-sans);
+            font-size: 1.2rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+        
+        #letter-text::after {
+            content: '▋';
+            animation: blink 1s step-end infinite;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes blink {
+            from, to { color: transparent; }
+            50% { color: var(--paper-text); }
+        }
+
+        /* --- Responsividade --- */
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            #question-container h1 {
+                font-size: 2.5rem;
+            }
+            #buttons-container {
+                flex-direction: column;
+                align-items: center;
+                height: 120px;
+            }
+            #no-btn {
+                position: static; /* Desativa a fuga em telas pequenas para não quebrar o layout */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-container">
+        <!-- TELA 1: PERGUNTA INICIAL -->
+        <div id="question-container">
+            <h1>Amor, você aceita que a Bela te ama mais?</h1>
+            <div id="buttons-container">
+                <button id="yes-btn" class="btn">Sim.</button>
+                <button id="no-btn" class="btn">Não, eu amo mais.</button>
+            </div>
+        </div>
+
+        <!-- TELA 2: MENSAGENS E CARTA -->
+        <div id="reveal-container" class="hidden">
+            <div id="message-container"></div>
+            <div id="letter-container">
+                <p id="letter-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Elementos do DOM ---
+        const mainContainer = document.getElementById('main-container');
+        const questionContainer = document.getElementById('question-container');
+        const revealContainer = document.getElementById('reveal-container');
+        const messageContainer = document.getElementById('message-container');
+        const letterContainer = document.getElementById('letter-container');
+        const letterText = document.getElementById('letter-text');
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+
+        const finalLetterContent = `5 de agosto e sempre que eu lembro de você (o tempo todo) ou da sorte que eu tenho de te ter ao meu lado, só posso agradecer à todos os caminhos que permitiram que as nossas invisible strings finalmente se encontrassem.\n\nNão sou religiosa, mas vou todos os dias agradecer aos céus e ao universo pelo presente que foi ter te encontrado. Pelo privilégio e honra que é ser sua namorada.\n\nEu te amo demais.\nBela`;
+
+        // --- Lógica do Botão Fujão ---
+        noBtn.addEventListener('mouseover', () => {
+             // Só foge em telas maiores que 600px
+            if (window.innerWidth > 600) {
+                const containerRect = mainContainer.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+
+                const newTop = Math.random() * (containerRect.height - btnRect.height);
+                const newLeft = Math.random() * (containerRect.width - btnRect.width);
+
+                noBtn.style.top = `${newTop}px`;
+                noBtn.style.left = `${newLeft}px`;
+            }
+        });
+        
+        // Desativa a fuga no clique para o caso de ele conseguir clicar
+         noBtn.addEventListener('click', () => {
+            alert(">:( a resposta não é essa");
+        });
+
+
+        // --- Lógica do Botão "Sim" ---
+        yesBtn.addEventListener('click', () => {
+            // 1. Esconde a pergunta e os botões
+            questionContainer.classList.add('hidden');
+            revealContainer.classList.remove('hidden');
+
+            // 2. Mostra a primeira mensagem
+            messageContainer.innerHTML = `<p>Errado. Faltou o "senhora".</p>`;
+
+            // 3. Troca para a segunda mensagem após um tempo
+            setTimeout(() => {
+                messageContainer.innerHTML = `<p>Mas como hoje é 5 de agosto, dia ímpar, e em tese to desrespeitando sua regra, fica aí com essa cartinha...</p>`;
+            }, 1500); // 3.5 segundos
+
+            // 4. Mostra a carta e começa a digitar
+            setTimeout(() => {
+                messageContainer.classList.add('hidden');
+                letterContainer.style.display = 'block';
+                typeWriter(finalLetterContent, letterText, 50);
+            }, 7500); // 7.5 segundos no total
+        });
+
+        // --- Função de Digitação ---
+        function typeWriter(text, element, speed) {
+            let i = 0;
+            element.innerHTML = '';
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    // Remove o cursor piscando no final
+                    element.style.borderRight = 'none';
+                    element.classList.remove('typing');
+                }
+            }
+            type();
+        }
+    </script>
+</body>
+</html>
